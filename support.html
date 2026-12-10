@@ -9,14 +9,18 @@
   /* Resource cards layout (scoped so styles.css is untouched) */
   .resource-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 1.25rem;
-    margin-bottom: 1.25rem;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 1.25rem;
   }
   .resource-grid > .content-box {
     display: flex;
     flex-direction: column;
     margin: 0;
+    max-width: none;
+    width: 100%;
   }
   .resource-grid > .card-wide {
     grid-column: 1 / -1;
