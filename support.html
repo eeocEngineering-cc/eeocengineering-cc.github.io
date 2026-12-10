@@ -5,6 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Support · EEOC</title>
 <link rel="stylesheet" href="styles.css">
+<style>
+  /* Resource cards layout (scoped so styles.css is untouched) */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .resource-grid > .content-box {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  .resource-grid > .card-wide {
+    grid-column: 1 / -1;
+  }
+  .card-text {
+    opacity: .85;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .resource-grid .card-action {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  .card-icon {
+    width: 1.2em;
+    height: 1.2em;
+    flex-shrink: 0;
+  }
+  .card-link {
+    text-decoration: underline;
+    word-break: break-word;
+  }
+  @media (max-width: 640px) {
+    .resource-grid { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 
@@ -12,35 +50,54 @@
 
 <div class="page-wrap">
 
-  <!-- Quick Start Guide + Contact -->
-  <div class="content-box section">
-    <h2 class="section-title">Documentation</h2>
-    <p style="opacity:.85; margin-bottom:1.5rem; line-height:1.6;">
-      Download the quick start guide for step-by-step setup instructions for your device.
-    </p>
-    <a href="elio_manual.pdf" download class="btn" style="margin-bottom:1rem;">
-      <svg style="width:1.2em;height:1.2em;flex-shrink:0;" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
-      </svg>
-      Download ELIO Quick Start Guide
-    </a>
-  </div>
+  <div class="resource-grid">
 
-  <!-- Contact -->
-  <div class="content-box section">
-    <h2 class="section-title">Contact Us</h2>
-    <p style="opacity:.85; line-height:1.6;">
-      Have a question or issue? Email us at
-      <a href="mailto:support@eeocengineering.cc" style="text-decoration:underline;">
-        support@eeocengineering.cc
+    <!-- Quick Start Guide -->
+    <div class="content-box section">
+      <h2 class="section-title">Documentation</h2>
+      <p class="card-text">
+        Download the quick start guide for step-by-step setup instructions for your device.
+      </p>
+      <a href="elio_manual.pdf" download class="btn card-action">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+        </svg>
+        Download ELIO Quick Start Guide
       </a>
-      and we'll get back to you as soon as we can.
-    </p>
+    </div>
+
+    <!-- 3D Printable Models -->
+    <div class="content-box section">
+      <h2 class="section-title">3D Printable Models</h2>
+      <p class="card-text">
+        Printable design files for Elio buzzers are available on github.com.
+      </p>
+      <a href="https://github.com/eeocEngineering-cc/project-elio-public"
+         target="_blank" rel="noopener noreferrer" class="btn card-action">
+        <svg class="card-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        View Models on GitHub
+      </a>
+    </div>
+
+    <!-- Contact -->
+    <div class="content-box section card-wide">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="card-text" style="margin-bottom:0;">
+        Have a question or issue? Email us at
+        <a href="mailto:support@eeocengineering.cc" class="card-link">
+          support@eeocengineering.cc
+        </a>
+        and we'll get back to you as soon as we can.
+      </p>
+    </div>
+
   </div>
 
   <!-- Firmware Update -->
   <div class="content-box section">
-    <h2 class="section-title">⚡ Firmware Update</h2>
+    <h2 class="section-title">Firmware Update</h2>
 
     <div class="requirements">
       <strong>Before you start:</strong><br>
@@ -134,7 +191,7 @@
 
   function showPlugStep(release) {
     openModal(
-      "Connect the device",
+      "Connect the Device",
       `<p>Using a USB-C data cable (such as the power cord included with the buzzers), connect the PWR or PWR/IC port on the control box to your computer.</p>
        <button class="modal-btn" id="plugDoneBtn">Done</button>
        <button class="modal-btn secondary" id="plugCancelBtn">Cancel</button>`
@@ -145,7 +202,7 @@
 
   function showConnectStep(release) {
     openModal(
-      "Select your device",
+      "Select Your Device",
       `<p>Choose your buzzer set from the list — it's usually the only one with "USB" in its name. If it doesn't show up, try using the other USB port on the control box.</p>
        <div class="device-status" id="deviceStatus"></div>
        <button class="modal-btn" id="selectPortBtn">Select Device</button>
@@ -174,7 +231,7 @@
 
   async function showFlashingStep(release) {
     openModal(
-      "Uploading firmware",
+      "Uploading Firmware",
       `<div class="progress-label" id="progressLabel">Connecting...</div>
        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
        <p style="font-size:.85rem; opacity:.7; margin-bottom:0;">Do not unplug the device during this process.</p>`
@@ -230,7 +287,7 @@
 
   function showDoneStep() {
     openModal(
-      "Update complete",
+      "Update Complete",
       `<p>Flashing complete! Unplug and replug your device.</p>
        <button class="modal-btn" id="doneCloseBtn">Close</button>`,
       "done"
@@ -240,7 +297,7 @@
 
   function showErrorStep(message) {
     openModal(
-      "Something went wrong",
+      "Something Went Wrong",
       `<p>${escapeHtml(message)}</p>
        <button class="modal-btn secondary" id="errorCloseBtn">Close</button>`,
       "error"
@@ -268,7 +325,7 @@
   }
 
   overlayEl.addEventListener("click", (e) => {
-    if (e.target === overlayEl && modalTitleEl.textContent !== "Uploading firmware") {
+    if (e.target === overlayEl && modalTitleEl.textContent !== "Uploading Firmware") {
       closeModal();
     }
   });
